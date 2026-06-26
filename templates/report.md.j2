@@ -1,0 +1,11 @@
+# DDoS Classification Report
+
+## Top Detected Groups
+{% for g in top_groups %}
+- Destination: {{ g.dst_ip }} | Type: {{ g.predicted_label }} | Flows: {{ g.flow_count }} | Avg confidence: {{ "%.3f"|format(g.avg_confidence) }} | P95 pps: {{ "%.1f"|format(g.pps_p95) }} | P95 bps: {{ "%.1f"|format(g.bps_p95) }}
+{% endfor %}
+
+## Recommended Actions
+{% for r in recommendations %}
+- {{ r }}
+{% endfor %}
